@@ -404,6 +404,26 @@ for (let i = 0; i < 35; i++) {
 </audio>
 
 <script>
+const musica = document.getElementById("musica");
+musica.volume = 0.4;
+
+function playMusic() {
+  const button = document.getElementById("musicButton");
+
+  if (musica.paused) {
+    musica.play().then(() => {
+      button.textContent = "pausar nossa música ♡";
+    }).catch(() => {
+      alert("Não foi possível reproduzir a música.");
+    });
+  } else {
+    musica.pause();
+    button.textContent = "tocar nossa música ♡";
+  }
+}
+</script>
+
+<script>
   const musica = document.getElementById("musica");
 
   musica.volume = 0.4;
