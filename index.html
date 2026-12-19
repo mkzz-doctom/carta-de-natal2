@@ -377,7 +377,7 @@ function playMusic() {
     music.play().then(() => {
       button.textContent = "pausar música ♡";
     }).catch(() => {
-      alert("Nossa música ainda será adicionada! ❤️");
+      alert("Não foi possível reproduzir a música.");
     });
   } else {
     music.pause();
