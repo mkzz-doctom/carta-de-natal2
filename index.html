@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feliz Natal, meu amor ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #101c18;
+  color: #f5ead8;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+.snow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  overflow: hidden;
+}
+
+.flake {
+  position: absolute;
+  top: -15px;
+  color: white;
+  animation: fall linear infinite;
+  opacity: .65;
+}
+
+@keyframes fall {
+  to { transform: translateY(110vh); }
+}
+
+.page {
+  min-height: 100vh;
+  padding: 35px 20px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 680px;
+  text-align: center;
+}
+
+.ornament {
+  color: #d9b879;
+  font-size: 25px;
+  letter-spacing: 9px;
+  margin-bottom: 22px;
+}
+
+.small-title {
+  color: #d9b879;
+  font-size: 12px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 65px);
+  font-weight: normal;
+  line-height: 1.15;
+  margin-bottom: 18px;
+}
+
+h1 span {
+  color: #d9b879;
+  font-style: italic;
+}
+
+.subtitle {
+  color: #c8c5b9;
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 35px;
+}
+
+button {
+  border: 1px solid #d9b879;
+  background: #d9b879;
+  color: #14221c;
+  padding: 15px 28px;
+  border-radius: 3px;
+  font-family: Georgia, serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  background: transparent;
+  color: #e8c98e;
+}
+
+#letter {
+  display: none;
+  animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.paper {
+  background: #f3ead9;
+  color: #344139;
+  padding: 35px 26px;
+  border-radius: 4px;
+  text-align: left;
+  box-shadow: 0 15px 60px #0007;
+  line-height: 1.9;
+}
+
+.paper .ornament {
+  text-align: center;
+  color: #9b7540;
+}
+
+.paper h2 {
+  text-align: center;
+  font-weight: normal;
+  font-size: 30px;
+  margin-bottom: 25px;
+  color: #344139;
+}
+
+.paper p {
+  margin-bottom: 18px;
+  font-size: 16px;
+}
+
+.signature {
+  text-align: right;
+  color: #8c6a3d;
+  font-style: italic;
+  margin-top: 30px;
+  font-size: 19px;
+}
+
+.section {
+  margin-top: 65px;
+}
+
+.section h2 {
+  font-size: 28px;
+  font-weight: normal;
+  color: #e1c58f;
+  margin-bottom: 12px;
+}
+
+.section > p {
+  color: #c8c5b9;
+  line-height: 1.7;
+  margin-bottom: 25px;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.photo {
+  aspect-ratio: 4 / 5;
+  position: relative;
+  background: #24382e;
+  border: 1px solid #b69a67;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo:last-child {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.photo span {
+  color: #d9b879;
+  font-size: 13px;
+  padding: 15px;
+}
+
+.music-area {
+  margin-top: 50px;
+  padding: 25px;
+  border: 1px solid #78633f;
+  border-radius: 4px;
+}
+
+.music-area p {
+  color: #c8c5b9;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+footer {
+  margin-top: 60px;
+  color: #b7a98e;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.hidden {
+  display: none;
+}
+
+@media (max-width: 400px) {
+  .paper { padding: 27px 20px; }
+  .paper p { font-size: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="snow" id="snow"></div>
+
+<main class="page">
+<div class="container">
+
+<section id="welcome">
+  <div class="ornament">✦ ❄ ✦</div>
+  <div class="small-title">Uma surpresa de Natal</div>
+
+  <h1>Feliz Natal,<br><span>meu amor.</span></h1>
+
+  <p class="subtitle">
+    preparei um pequeno cantinho<br>
+    para você, com todo o meu carinho.
+  </p>
+
+  <button onclick="openLetter()">
+    abrir minha cartinha ♡
+  </button>
+</section>
+
+<section id="letter">
+
+  <div class="ornament">✦ ❄ ✦</div>
+  <div class="small-title">Com carinho, para você</div>
+
+  <article class="paper">
+    <div class="ornament">❧</div>
+    <h2>Para o meu amor</h2>
+
+    <p>meu amor, feliz natal! ❤️</p>
+
+    <p>
+      queria aproveitar esse dia para te lembrar
+      do quanto você é importante pra mim. talvez
+      eu não consiga colocar em palavras tudo o
+      que sinto, mas espero que você consiga
+      perceber um pouquinho disso em cada detalhe
+      dessa surpresa.
+    </p>
+
+    <p>
+      desejo que nosso natal seja muito feliz,
+      que a gente continue construindo momentos
+      bons juntos e que ainda tenhamos muitas
+      histórias para contar.
+    </p>
+
+    <p>
+      quero passar muito tempo ao seu lado,
+      compartilhar novas experiências, comemorar
+      nossas conquistas e, principalmente, poder
+      passar todos os natais restantes da minha
+      vida com você.
+    </p>
+
+    <p>
+      espero que nunca faltem motivos para sorrir,
+      sonhos para realizar e carinho entre nós.
+      que esse seja apenas mais um de muitos
+      natais que ainda vamos viver juntos.
+    </p>
+
+    <p>
+      obrigado por fazer parte da minha vida.
+      gosto muito de você, meu amor.
+    </p>
+
+    <div class="signature">
+      com amor, seu namorado. ♡
+    </div>
+  </article>
+
+  <section class="section">
+    <h2>Nossos momentos</h2>
+    <p>algumas lembranças que quero guardar comigo.</p>
+
+    <div class="gallery">
+
+      <div class="photo">
+        <span>nossa primeira foto ♡</span>
+        <img src="foto1.jpg" alt="Nossa primeira foto"
+        onerror="this.style.display='none'">
+      </div>
+
+      <div class="photo">
+        <span>um momento especial ♡</span>
+        <img src="foto2.jpg" alt="Um momento especial"
+        onerror="this.style.display='none'">
+      </div>
+
+      <div class="photo">
+        <span>mais uma lembrança nossa ♡</span>
+        <img src="foto3.jpg" alt="Mais uma lembrança"
+        onerror="this.style.display='none'">
+      </div>
+
+    </div>
+  </section>
+
+  <section class="music-area">
+    <div class="ornament">♫</div>
+    <h2>Uma música para nós</h2>
+    <p>
+      porque algumas músicas conseguem dizer
+      coisas que as palavras não conseguem.
+    </p>
+    <button onclick="playMusic()" id="musicButton">
+      tocar nossa música ♡
+    </button>
+  </section>
+
+  <footer>
+    <div class="ornament">✦</div>
+    feito com carinho, especialmente para você.<br>
+    feliz natal, meu amor. ❤️
+  </footer>
+
+</section>
+</div>
+</main>
+
+<audio id="music" loop src="musica.mp3"></audio>
+
+<script>
+function openLetter() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("letter").style.display = "block";
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function playMusic() {
+  const music = document.getElementById("music");
+  const button = document.getElementById("musicButton");
+
+  if (music.paused) {
+    music.play().then(() => {
+      button.textContent = "pausar música ♡";
+    }).catch(() => {
+      alert("Nossa música ainda será adicionada! ❤️");
+    });
+  } else {
+    music.pause();
+    button.textContent = "tocar nossa música ♡";
+  }
+}
+
+const snow = document.getElementById("snow");
+
+for (let i = 0; i < 35; i++) {
+  const flake = document.createElement("span");
+  flake.className = "flake";
+  flake.textContent = "❄";
+  flake.style.left = Math.random() * 100 + "%";
+  flake.style.animationDuration = (5 + Math.random() * 9) + "s";
+  flake.style.animationDelay = (Math.random() * 8) + "s";
+  flake.style.fontSize = (8 + Math.random() * 12) + "px";
+  snow.appendChild(flake);
+}
+</script>
+
+</body>
+</html>
