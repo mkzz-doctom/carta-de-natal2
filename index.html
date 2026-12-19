@@ -37,7 +37,9 @@ body {
 }
 
 @keyframes fall {
-  to { transform: translateY(110vh); }
+  to {
+    transform: translateY(110vh);
+  }
 }
 
 .page {
@@ -105,14 +107,26 @@ button:hover {
   color: #e8c98e;
 }
 
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
 #letter {
   display: none;
   animation: appear 1.2s ease;
 }
 
 @keyframes appear {
-  from { opacity: 0; transform: translateY(20px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .paper {
@@ -218,6 +232,12 @@ button:hover {
   margin: 12px 0;
 }
 
+#musicStatus {
+  font-size: 13px;
+  color: #d9b879;
+  min-height: 22px;
+}
+
 footer {
   margin-top: 60px;
   color: #b7a98e;
@@ -225,13 +245,14 @@ footer {
   line-height: 2;
 }
 
-.hidden {
-  display: none;
-}
-
 @media (max-width: 400px) {
-  .paper { padding: 27px 20px; }
-  .paper p { font-size: 15px; }
+  .paper {
+    padding: 27px 20px;
+  }
+
+  .paper p {
+    font-size: 15px;
+  }
 }
 </style>
 </head>
@@ -244,10 +265,17 @@ footer {
 <div class="container">
 
 <section id="welcome">
-  <div class="ornament">✦ ❄ ✦</div>
-  <div class="small-title">Uma surpresa de Natal</div>
 
-  <h1>Feliz Natal,<br><span>meu amor.</span></h1>
+  <div class="ornament">✦ ❄ ✦</div>
+
+  <div class="small-title">
+    Uma surpresa de Natal
+  </div>
+
+  <h1>
+    Feliz Natal,<br>
+    <span>meu amor.</span>
+  </h1>
 
   <p class="subtitle">
     preparei um pequeno cantinho<br>
@@ -257,15 +285,21 @@ footer {
   <button onclick="openLetter()">
     abrir minha cartinha ♡
   </button>
+
 </section>
 
 <section id="letter">
 
   <div class="ornament">✦ ❄ ✦</div>
-  <div class="small-title">Com carinho, para você</div>
+
+  <div class="small-title">
+    Com carinho, para você
+  </div>
 
   <article class="paper">
+
     <div class="ornament">❧</div>
+
     <h2>Para o meu amor</h2>
 
     <p>meu amor, feliz natal! 💚</p>
@@ -309,16 +343,22 @@ footer {
     <div class="signature">
       com amor, seu namorado. ♡
     </div>
+
   </article>
 
   <section class="section">
+
     <h2>Nossos momentos</h2>
-    <p>algumas lembranças que quero guardar comigo.</p>
+
+    <p>
+      algumas lembranças que quero guardar comigo.
+    </p>
 
     <div class="gallery">
 
       <div class="photo">
         <span>foto aleatória ♡</span>
+
         <img
           src="Screenshot_20261219-162832.Fotos.png"
           alt="Nossa primeira foto"
@@ -327,6 +367,7 @@ footer {
 
       <div class="photo">
         <span>mais uma foto aleatória ♡</span>
+
         <img
           src="Screenshot_20261219-163117.Fotos.png"
           alt="Um momento especial"
@@ -335,6 +376,7 @@ footer {
 
       <div class="photo">
         <span>mais uma lembrança nossa ♡</span>
+
         <img
           src="Screenshot_20261219-163259.Fotos.png"
           alt="Mais uma lembrança"
@@ -342,70 +384,155 @@ footer {
       </div>
 
     </div>
+
   </section>
 
   <section class="music-area">
+
     <div class="ornament">♫</div>
+
     <h2>Uma música para nós</h2>
+
     <p>
       porque algumas músicas conseguem dizer
       coisas que as palavras não conseguem.
     </p>
-    <button onclick="playMusic()" id="musicButton">
+
+    <button
+      onclick="playMusic()"
+      id="musicButton">
       tocar nossa música ♡
     </button>
+
+    <p id="musicStatus" aria-live="polite"></p>
+
   </section>
 
   <footer>
+
     <div class="ornament">✦</div>
+
     feito com carinho, especialmente para você.<br>
     feliz natal, meu amor. ❤️
+
   </footer>
 
 </section>
+
 </div>
 </main>
 
-<!-- Música -->
-<audio id="musica" loop preload="auto">
-  <source src="musica.mp3" type="audio/mpeg">
+<!-- Arquivo de música -->
+
+<audio id="musica" loop preload="metadata">
+  <source src="./musica.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 
 // Abrir cartinha
+
 function openLetter() {
+
   document.getElementById("welcome").style.display = "none";
+
   document.getElementById("letter").style.display = "block";
-  window.scrollTo({ top: 0, behavior: "smooth" });
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
 }
 
+
 // Controle da música
+
 const musica = document.getElementById("musica");
+
 const musicButton = document.getElementById("musicButton");
+
+const musicStatus = document.getElementById("musicStatus");
 
 musica.volume = 0.4;
 
-function playMusic() {
+
+// Atualizar botão quando a música começar
+
+musica.addEventListener("play", () => {
+
+  musicButton.textContent = "pausar nossa música ♡";
+
+  musicStatus.textContent = "tocando nossa música... ♫";
+
+});
+
+
+// Atualizar botão quando a música pausar
+
+musica.addEventListener("pause", () => {
+
+  musicButton.textContent = "tocar nossa música ♡";
+
+  if (musica.ended) {
+    musicStatus.textContent = "a música terminou ♡";
+  } else {
+    musicStatus.textContent = "música pausada.";
+  }
+
+});
+
+
+// Informar erros de carregamento
+
+musica.addEventListener("error", () => {
+
+  musicStatus.textContent =
+    "não foi possível encontrar ou carregar o arquivo musica.mp3.";
+
+  musicButton.disabled = false;
+
+});
+
+
+// Função principal
+
+async function playMusic() {
 
   if (musica.paused) {
 
-    musica.play().then(() => {
-      musicButton.textContent = "pausar nossa música ♡";
-    }).catch((error) => {
+    musicStatus.textContent = "carregando música...";
+
+    musicButton.disabled = true;
+
+    try {
+
+      await musica.play();
+
+    } catch (error) {
+
       console.error("Erro ao reproduzir música:", error);
-      alert("Não foi possível reproduzir a música. Confira se o arquivo MP3 está na pasta do site.");
-    });
+
+      musicStatus.textContent =
+        "não foi possível reproduzir. confira o arquivo musica.mp3.";
+
+    } finally {
+
+      musicButton.disabled = false;
+
+    }
 
   } else {
 
     musica.pause();
-    musicButton.textContent = "tocar nossa música ♡";
 
   }
+
 }
 
-// Neve
+
+// Neve animada
+
 const snow = document.getElementById("snow");
 
 for (let i = 0; i < 35; i++) {
@@ -413,11 +540,19 @@ for (let i = 0; i < 35; i++) {
   const flake = document.createElement("span");
 
   flake.className = "flake";
+
   flake.textContent = "❄";
+
   flake.style.left = Math.random() * 100 + "%";
-  flake.style.animationDuration = (5 + Math.random() * 9) + "s";
-  flake.style.animationDelay = (Math.random() * 8) + "s";
-  flake.style.fontSize = (8 + Math.random() * 12) + "px";
+
+  flake.style.animationDuration =
+    (5 + Math.random() * 9) + "s";
+
+  flake.style.animationDelay =
+    (Math.random() * 8) + "s";
+
+  flake.style.fontSize =
+    (8 + Math.random() * 12) + "px";
 
   snow.appendChild(flake);
 
