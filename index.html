@@ -399,5 +399,20 @@ for (let i = 0; i < 35; i++) {
 }
 </script>
 
+<audio id="musica" loop>
+  <source src="Cyberpunk_ Edgerunners _ _I Really Want to Stay At Your House_ by Rosa Walton _ Music Video(MP3_160K).mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const musica = document.getElementById("musica");
+
+  musica.volume = 0.4;
+
+  document.addEventListener("click", function iniciarMusica() {
+    musica.play();
+    document.removeEventListener("click", iniciarMusica);
+  });
+</script>
+  
 </body>
 </html>
