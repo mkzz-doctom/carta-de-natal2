@@ -319,20 +319,26 @@ footer {
 
       <div class="photo">
         <span>foto aleatória ♡</span>
-        <img src="Screenshot_20261219-162832.Fotos.png"> alt="Nossa primeira foto"
-        onerror="this.style.display='none'">
+        <img
+          src="Screenshot_20261219-162832.Fotos.png"
+          alt="Nossa primeira foto"
+          onerror="this.style.display='none'">
       </div>
 
       <div class="photo">
         <span>mais uma foto aleatória ♡</span>
-        <img src="Screenshot_20261219-163117.Fotos.png"> alt="Um momento especial"
-        onerror="this.style.display='none'">
+        <img
+          src="Screenshot_20261219-163117.Fotos.png"
+          alt="Um momento especial"
+          onerror="this.style.display='none'">
       </div>
 
       <div class="photo">
         <span>mais uma lembrança nossa ♡</span>
-        <img src="Screenshot_20261219-163259.Fotos.png"> alt="Mais uma lembrança"
-        onerror="this.style.display='none'">
+        <img
+          src="Screenshot_20261219-163259.Fotos.png"
+          alt="Mais uma lembrança"
+          onerror="this.style.display='none'">
       </div>
 
     </div>
@@ -360,79 +366,64 @@ footer {
 </div>
 </main>
 
-<audio id="music" loop src="musica.mp3"></audio>
+<!-- Música -->
+<audio id="musica" loop preload="auto">
+  <source src="Cyberpunk_ Edgerunners _ _I Really Want to Stay At Your House_ by Rosa Walton _ Music Video(MP3_160K).mp3" type="audio/mpeg">
+</audio>
 
 <script>
+
+// Abrir cartinha
 function openLetter() {
   document.getElementById("welcome").style.display = "none";
   document.getElementById("letter").style.display = "block";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
-function playMusic() {
-  const music = document.getElementById("music");
-  const button = document.getElementById("musicButton");
+// Controle da música
+const musica = document.getElementById("musica");
+const musicButton = document.getElementById("musicButton");
 
-  if (music.paused) {
-    music.play().then(() => {
-      button.textContent = "pausar música ♡";
-    }).catch(() => {
-      alert("Não foi possível reproduzir a música.");
+musica.volume = 0.4;
+
+function playMusic() {
+
+  if (musica.paused) {
+
+    musica.play().then(() => {
+      musicButton.textContent = "pausar nossa música ♡";
+    }).catch((error) => {
+      console.error("Erro ao reproduzir música:", error);
+      alert("Não foi possível reproduzir a música. Confira se o arquivo MP3 está na pasta do site.");
     });
+
   } else {
-    music.pause();
-    button.textContent = "tocar nossa música ♡";
+
+    musica.pause();
+    musicButton.textContent = "tocar nossa música ♡";
+
   }
 }
 
+// Neve
 const snow = document.getElementById("snow");
 
 for (let i = 0; i < 35; i++) {
+
   const flake = document.createElement("span");
+
   flake.className = "flake";
   flake.textContent = "❄";
   flake.style.left = Math.random() * 100 + "%";
   flake.style.animationDuration = (5 + Math.random() * 9) + "s";
   flake.style.animationDelay = (Math.random() * 8) + "s";
   flake.style.fontSize = (8 + Math.random() * 12) + "px";
+
   snow.appendChild(flake);
+
 }
+
 </script>
 
-  <audio id="musica" loop>
-  <source src="Cyberpunk_ Edgerunners _ _I Really Want to Stay At Your House_ by Rosa Walton _ Music Video(MP3_160K).mp3" type="audio/mpeg">
-</audio>
-
-<script>
-const musica = document.getElementById("musica");
-musica.volume = 0.4;
-
-function playMusic() {
-  const button = document.getElementById("musicButton");
-
-  if (musica.paused) {
-    musica.play().then(() => {
-      button.textContent = "pausar nossa música ♡";
-    }).catch(() => {
-      alert("Não foi possível reproduzir a música.");
-    });
-  } else {
-    musica.pause();
-    button.textContent = "tocar nossa música ♡";
-  }
-}
-</script>
-
-<script>
-  const musica = document.getElementById("musica");
-
-  musica.volume = 0.4;
-
-  document.addEventListener("click", function iniciarMusica() {
-    musica.play();
-    document.removeEventListener("click", iniciarMusica);
-  });
-</script>
-  
 </body>
 </html>
